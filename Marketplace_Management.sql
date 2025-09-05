@@ -1,8 +1,7 @@
 USE `Marketplace_Management_System`;
 
--- ==============================
 -- Users
--- ==============================
+
 CREATE TABLE Users (
     UserID INT PRIMARY KEY AUTO_INCREMENT,
     Name VARCHAR(100) NOT NULL,
@@ -17,9 +16,7 @@ INSERT INTO Users (Name, Email, Role) VALUES
 ('Sneha Desai', 'sneha.desai@yahoo.com', 'Customer');
 
 
--- ==============================
--- Vendors
--- ==============================
+
 CREATE TABLE Vendors (
     VendorID INT PRIMARY KEY AUTO_INCREMENT,
     UserID INT NOT NULL,
@@ -32,9 +29,8 @@ INSERT INTO Vendors (UserID, CompanyName, Rating) VALUES
 (2, 'NextGen Gadgets', 4.5);
 
 
--- ==============================
 -- Products
--- ==============================
+
 CREATE TABLE Products (
     ProductID INT PRIMARY KEY AUTO_INCREMENT,
     VendorID INT NOT NULL,
@@ -51,9 +47,9 @@ INSERT INTO Products (VendorID, Name, Price, StockQty, Category) VALUES
 (1, 'FastCharge Adapter', 15.75, 150, 'Accessories');
 
 
--- ==============================
+
 -- Orders
--- ==============================
+
 CREATE TABLE Orders (
     OrderID INT PRIMARY KEY AUTO_INCREMENT,
     CustomerID INT NOT NULL,
@@ -67,9 +63,8 @@ INSERT INTO Orders (CustomerID, OrderDate, Status) VALUES
 (4, '2025-09-04 14:10:00', 'Placed');
 
 
--- ==============================
 -- OrderItems
--- ==============================
+
 CREATE TABLE OrderItems (
     OrderItemID INT PRIMARY KEY AUTO_INCREMENT,
     OrderID INT NOT NULL,
@@ -86,9 +81,9 @@ INSERT INTO OrderItems (OrderID, ProductID, Quantity, ItemPrice) VALUES
 (2, 2, 1, 199.50);
 
 
--- ==============================
+
 -- Payments
--- ==============================
+
 CREATE TABLE Payments (
     PaymentID INT PRIMARY KEY AUTO_INCREMENT,
     OrderID INT NOT NULL,
@@ -103,9 +98,8 @@ INSERT INTO Payments (OrderID, Amount, Method, Status) VALUES
 (2, 199.50, 'Debit Card', 'Pending');
 
 
--- ==============================
 -- Reviews
--- ==============================
+-
 CREATE TABLE Reviews (
     ReviewID INT PRIMARY KEY AUTO_INCREMENT,
     ProductID INT NOT NULL,
@@ -122,9 +116,8 @@ INSERT INTO Reviews (ProductID, CustomerID, Rating, Comment) VALUES
 (2, 4, 3, 'Sound is decent but could be better.');
 
 
--- ==============================
 -- Commissions
--- ==============================
+
 CREATE TABLE Commissions (
     CommissionID INT PRIMARY KEY AUTO_INCREMENT,
     VendorID INT NOT NULL,
@@ -139,9 +132,8 @@ INSERT INTO Commissions (VendorID, Month, TotalSales, CommissionAmount) VALUES
 (1, '2025-09-01', 12000.00, 1200.00);
 
 
--- ==============================
 -- AuditLog
--- ==============================
+
 CREATE TABLE AuditLog (
     LogID INT PRIMARY KEY AUTO_INCREMENT,
     UserID INT NOT NULL,
